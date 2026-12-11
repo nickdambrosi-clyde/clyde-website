@@ -3,8 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clyde · Managed social posts and Meta ads for local businesses</title>
-<meta name="description" content="You run the shop. We run the ads. Send us what you have and Clyde turns it into a month of posts, Meta ads and one report you can actually read.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clyde">
+<meta property="og:url" content="https://runwithclyde.com/">
+<meta property="og:title" content="You run the shop. We run the ads. | Clyde">
+<meta property="og:description" content="Clyde handles your Facebook and Instagram posts and Meta ads, so the hours you spend on marketing go back into the business. $499 for your first 30 days.">
+<meta property="og:image" content="https://runwithclyde.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Clay flower-shop owner wrapping a bouquet, next to the headline You run the shop. We run the ads.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="You run the shop. We run the ads. | Clyde">
+<meta name="twitter:description" content="Facebook and Instagram posts and Meta ads, handled for local businesses. $499 for your first 30 days.">
+<meta name="twitter:image" content="https://runwithclyde.com/og-image.jpg">
+<title>Clyde · You run the shop. We run the ads.</title>
+<meta name="description" content="Clyde handles Facebook and Instagram posts and Meta ads for local businesses, so the hours you spend on marketing go back into the business. $499 for your first 30 days, then $750 a month.">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Fraunces-var.woff2" crossorigin>
 <link rel="preload" as="image" href="assets/hero-clay.jpg" fetchpriority="high">
 <style>
@@ -375,6 +391,17 @@
     footer .grid > :first-child { grid-column: 1 / -1; }
   }
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '655512609639422');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=655512609639422&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 
@@ -723,6 +750,24 @@
   </div>
 </footer>
 
+<script>
+  // Fire a Meta "Lead" event from runwithclyde.com when the embedded Tally checkup is submitted.
+  // OFF while the embedded Tally form (eqKv5o) has its own Meta Pixel integration, or every
+  // submission counts twice. Turn on once the embed uses a form copy without the pixel.
+  var SITE_LEAD_EVENT = false;
+  (function () {
+    if (!SITE_LEAD_EVENT) return;
+    var sent = false;
+    window.addEventListener('message', function (e) {
+      if (typeof e.origin !== 'string' || e.origin.indexOf('tally.so') === -1) return;
+      var data = e.data;
+      if (typeof data === 'string') { try { data = JSON.parse(data); } catch (err) { return; } }
+      if (!data || data.event !== 'Tally.FormSubmitted' || sent) return;
+      sent = true;
+      if (window.fbq) fbq('track', 'Lead', { content_name: 'Clyde checkup' });
+    });
+  })();
+</script>
 <script src="https://tally.so/widgets/embed.js" async onload="window.Tally && Tally.loadEmbeds()"></script>
 </body>
 </html>
