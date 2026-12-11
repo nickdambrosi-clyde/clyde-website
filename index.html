@@ -391,6 +391,14 @@
     footer .grid > :first-child { grid-column: 1 / -1; }
   }
 </style>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BX1MSVELKF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BX1MSVELKF');
+</script>
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -751,9 +759,9 @@ fbq('track', 'PageView');
 </footer>
 
 <script>
-  // Fire a Meta "Lead" event from runwithclyde.com when the embedded Tally checkup is submitted.
+  // Fire a Meta "Lead" event and a GA4 "generate_lead" event from runwithclyde.com when the embedded Tally checkup is submitted.
   // ON: the embedded checkup form (jeB6dJ) has no Meta Pixel of its own, so this is the only Lead event. If a pixel is ever added inside Tally, set this back to false or every
-  // submission counts twice. Turn on once the embed uses a form copy without the pixel.
+  // submission counts twice.
   var SITE_LEAD_EVENT = true;
   (function () {
     if (!SITE_LEAD_EVENT) return;
@@ -765,6 +773,7 @@ fbq('track', 'PageView');
       if (!data || data.event !== 'Tally.FormSubmitted' || sent) return;
       sent = true;
       if (window.fbq) fbq('track', 'Lead', { content_name: 'Clyde checkup' });
+      if (window.gtag) gtag('event', 'generate_lead', { form_name: 'Clyde checkup' });
     });
   })();
 </script>
