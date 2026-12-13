@@ -49,6 +49,8 @@
 .faq-list details[open] summary::after { content: "–"; }
 .faq-list details p { margin: 10px 0 0; }
 
+.prose .sources { margin-top: 40px; font-size: 14px; line-height: 22px; color: var(--text-3); }
+
 .cta-card { margin: 64px 0 0; padding: 40px; background: var(--ink); color: var(--cream); border-radius: 24px; }
 .cta-card h2 { margin: 0 0 12px; font: 600 32px/1.15 var(--display); letter-spacing: -0.015em; font-variation-settings: "SOFT" 100, "WONK" 1; color: var(--cream); }
 .cta-card p { margin: 0 0 24px; font-size: 17px; line-height: 28px; color: var(--cream-2); }
