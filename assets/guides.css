@@ -35,10 +35,10 @@
 .sheet tr:last-child td { border-bottom: 0; }
 .sheet .yes { color: var(--text); }
 
-.example { margin: 40px 0; padding: 28px 0 0; border-top: 2px solid var(--ink); display: grid; grid-template-columns: auto 1fr; gap: 8px 32px; align-items: baseline; }
-.example .num { font: 650 64px/1 var(--display); letter-spacing: -0.03em; color: var(--red); font-variation-settings: "SOFT" 100, "WONK" 1; }
+.example { margin: 32px 0 40px; padding: 28px 0 0; border-top: 2px solid var(--ink); }
+.example .num { margin: 0 0 16px; font: 650 64px/1 var(--display); letter-spacing: -0.03em; color: var(--red); font-variation-settings: "SOFT" 100, "WONK" 1; }
+.example .num span { display: block; margin-top: 8px; font: 500 17px/24px var(--sans); letter-spacing: 0; color: var(--text); }
 .example p { margin: 0; font-size: 17px; line-height: 28px; color: var(--text-2); }
-.example small { grid-column: 2; font: 400 13px/20px var(--mono); color: var(--text-3); }
 
 .faq-list { margin: 8px 0 0; }
 .faq-list details { border-top: 1px solid var(--line); padding: 18px 0; }
@@ -73,8 +73,6 @@
   .article .dek { font-size: 18px; line-height: 29px; }
   .sheet { margin: 32px 0; padding: 24px 20px; transform: none; }
   .sheet td:first-child { width: 34%; }
-  .example { grid-template-columns: 1fr; }
-  .example small { grid-column: 1; }
   .cta-card { padding: 28px; }
   .guide-list a { grid-template-columns: 1fr; }
   .guide-list .read { grid-row: auto; grid-column: 1; }
